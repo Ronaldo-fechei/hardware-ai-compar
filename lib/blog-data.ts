@@ -3946,6 +3946,180 @@ export const ARTIGOS: Artigo[] = [
       },
     ],
   },
+  // ════════════════════════════════════════════════════════
+  // ARTIGO — Red Dead Redemption 2 bate recorde na Steam (GTA 6 sem PC)
+  // Dados: SteamDB (via VGC, Eurogamer, Game Rant), página oficial da Steam
+  // (requisitos e preço, consultados em 30/11/2026). Fatos, suposições e
+  // opinião estão separados no texto. Sem teste próprio de desempenho.
+  // ════════════════════════════════════════════════════════
+  {
+    slug: 'red-dead-redemption-2-recorde-steam-gta-6-pc-2026',
+    titulo: 'Red Dead Redemption 2 Bate Recorde na Steam com a Espera por GTA 6',
+    subtitulo: 'O que os números mostram, o que ainda é suposição e que PC você precisa para jogar RDR2 e GTA V hoje',
+    descricao: 'RDR2 chegou a 105 mil jogadores simultâneos na Steam com GTA 6 só nos consoles. Veja os números, o que é fato ou suposição e os requisitos oficiais.',
+    categoria: 'noticias',
+    tags: ['red dead redemption 2', 'gta 6', 'steam', 'rockstar', 'requisitos', 'pc gamer', 'recorde', 'black friday'],
+    autor: 'Ronaldo Bueno',
+    dataPublicacao: '2026-11-30',
+    tempoLeitura: 8,
+    destaque: false,
+    capa: '/og-rdr2-recorde.png',
+    faq: [
+      {
+        pergunta: 'Qual foi o recorde de jogadores de Red Dead Redemption 2 na Steam?',
+        resposta: 'Segundo o SteamDB, citado por VGC e Eurogamer, o jogo chegou a 97.928 jogadores simultâneos no sábado (28/11/2026) e a 105.033 no domingo (29/11/2026). Foi a primeira vez que passou de 100 mil na plataforma.',
+      },
+      {
+        pergunta: 'O recorde aconteceu por causa do GTA 6?',
+        resposta: 'Em parte, mas ninguém consegue provar a proporção. O jogo está com 75% de desconto na Black Friday da Steam, e isso também puxa jogadores. O SteamDB observa que o pico diário já subia desde o lançamento do GTA 6, em 19/11, o que sugere que a promoção não explica tudo.',
+      },
+      {
+        pergunta: 'GTA 6 vai sair para PC?',
+        resposta: 'A Rockstar não anunciou versão para PC até esta consulta (30/11/2026). Existem suposições de que ela possa chegar já no primeiro trimestre de 2027, mas isso é especulação, não informação oficial.',
+      },
+      {
+        pergunta: 'Qual PC precisa para rodar Red Dead Redemption 2?',
+        resposta: 'A página da Steam pede, no mínimo, Core i5-2500K ou FX-6300, 8 GB de RAM e GTX 770 2 GB ou R9 280 3 GB. O recomendado é Core i7-4770K ou Ryzen 5 1500X, 12 GB de RAM e GTX 1060 6 GB ou RX 480 4 GB. O jogo ocupa 150 GB.',
+      },
+      {
+        pergunta: 'Vale comprar hardware agora pensando no GTA 6 para PC?',
+        resposta: 'Não faz sentido comprar por causa de requisitos que ainda não existem. A Rockstar não divulgou nada para o PC. Compre pelo que você joga hoje e deixe margem de upgrade para quando houver uma lista oficial.',
+      },
+    ],
+    conteudo: [
+      {
+        tipo: 'intro',
+        texto: 'Quem joga no PC está há duas semanas olhando de fora para o maior lançamento do ano. O GTA 6 chegou em 19 de novembro de 2026 apenas para PS5 e Xbox Series X|S, e a Rockstar ainda não anunciou versão para computador. Enquanto isso, o jogo anterior da empresa, Red Dead Redemption 2, passou pela primeira vez dos 100 mil jogadores simultâneos na Steam. Neste texto você vê os números e quem os mediu, o que é fato e o que é suposição, e quais são os requisitos oficiais de RDR2 e do GTA V Enhanced para saber se o seu PC dá conta.',
+      },
+      { tipo: 'adsense', anuncioId: 'rdr2-recorde-topo' },
+      { tipo: 'h2', titulo: 'O recorde em números' },
+      {
+        tipo: 'paragrafo',
+        texto: 'Os números vêm do SteamDB, site que registra a quantidade de jogadores conectados ao mesmo tempo em cada jogo da Steam. O pico é o maior valor registrado em um período. VGC, Eurogamer e Game Rant citam o mesmo dado: Red Dead Redemption 2 chegou a 97.928 jogadores simultâneos no sábado, 28 de novembro, e a 105.033 no domingo, 29. É a primeira vez que o jogo passa de 100 mil na Steam.',
+      },
+      {
+        tipo: 'tabela',
+        colunas: ['Referência', 'Jogadores simultâneos', 'Fonte'],
+        linhas: [
+          ['Pico diário típico de RDR2 na Steam', '45 a 50 mil', 'Eurogamer'],
+          ['Faixa de RDR2 em 2026, até meados de novembro', '30 a 60 mil', 'Game Rant'],
+          ['Pico de sábado, 28/11/2026', '97.928', 'VGC, via SteamDB'],
+          ['Pico de domingo, 29/11/2026 (recorde)', '105.033', 'VGC, Eurogamer, via SteamDB'],
+        ],
+      },
+      {
+        tipo: 'paragrafo',
+        texto: 'As duas faixas de referência diferem porque cada veículo escolheu um recorte de tempo. O ponto em comum é que o domingo ficou bem acima de qualquer média recente. A lista de jogos mais jogados da Steam, consultada em 30/11/2026, confirma o movimento: na semana de 29/11 o jogo subiu da 24ª para a 12ª posição, entre os cem primeiros do ranking de pico diário.',
+      },
+      { tipo: 'h2', titulo: 'Por que o número subiu: promoção, espera e dúvida' },
+      {
+        tipo: 'paragrafo',
+        texto: 'Aqui é preciso separar o que foi medido do que é interpretação. A medição é o número de jogadores. A causa é uma leitura, e as fontes apontam mais de um fator.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          'Black Friday: a Steam colocou a edição padrão com 75% de desconto. Na loja brasileira, o preço consultado em 30/11/2026 era R$ 74,97. O Eurogamer lembra que esse valor iguala o menor preço histórico do jogo.',
+          'Lançamento do GTA 6: o SteamDB observa que o pico diário de RDR2 já crescia de forma contínua desde 19 de novembro, antes da promoção, segundo o VGC. Isso sugere que a promoção não explica sozinha o salto.',
+          'Espera pelo PC: o Game Rant avalia que jogadores de PC podem estar ocupando o tempo com o título mais recente da Rockstar disponível para eles. É uma hipótese plausível, mas ninguém pesquisou os jogadores para confirmar.',
+        ],
+      },
+      {
+        tipo: 'destaque',
+        destaqueTipo: 'aviso',
+        titulo: 'Correlação não é prova',
+        texto: 'Nenhuma fonte tem dados que provem que cada jogador novo veio por causa do GTA 6. O que existe é coincidência de datas e o tamanho do salto. Trate a explicação do GTA 6 como a mais provável, não como confirmada.',
+      },
+      { tipo: 'adsense', anuncioId: 'rdr2-recorde-meio' },
+      { tipo: 'h2', titulo: 'O que é fato, o que é suposição' },
+      {
+        tipo: 'tabela',
+        colunas: ['Afirmação', 'Situação', 'Base'],
+        linhas: [
+          ['GTA 6 foi lançado em 19/11/2026 para PS5 e Xbox Series X|S', 'Confirmado', 'Cobertura de VGC e Eurogamer'],
+          ['A Rockstar ainda não anunciou GTA 6 para PC', 'Confirmado até 30/11/2026', 'VGC e Eurogamer'],
+          ['RDR2 bateu 105.033 jogadores simultâneos na Steam', 'Confirmado por dados públicos', 'SteamDB, citado por várias fontes'],
+          ['GTA 6 pode chegar ao PC no 1º trimestre de 2027', 'Suposição, sem confirmação oficial', 'Eurogamer cita suposições difundidas'],
+          ['O recorde de RDR2 foi causado pela espera do GTA 6', 'Hipótese razoável, não provada', 'Game Rant e SteamDB'],
+        ],
+      },
+      {
+        tipo: 'paragrafo',
+        texto: 'O Eurogamer também menciona grupos de modders que tentam fazer rodar no PC uma versão supostamente vazada para Xbox. O mesmo texto diz que o resultado está longe de ser jogável do início ao fim e que a Rockstar combate esse trabalho. A recomendação do BestHard, e aqui é opinião, é não baixar nem instalar nada desse tipo: arquivos de origem não oficial são um risco de segurança para o seu computador e para a sua conta.',
+      },
+      { tipo: 'h2', titulo: 'Por que o PC costuma esperar na Rockstar' },
+      {
+        tipo: 'paragrafo',
+        texto: 'O VGC lembra a explicação de John Ricchio, ex-produtor da Rockstar que trabalhou em Red Dead Redemption, Max Payne 3 e GTA 5. Segundo ele, a empresa prioriza os consoles porque o hardware deles é fixo, e as limitações já são conhecidas pela equipe. É mais fácil expandir um jogo para um PC mais forte do que encolher um jogo feito para PC até caber em um console.',
+      },
+      {
+        tipo: 'paragrafo',
+        texto: 'O histórico da própria RDR2 combina com essa lógica. O Game Rant informa que o jogo foi lançado em 2018 nos consoles. A página da Steam mostra que ele só chegou à plataforma em 5 de dezembro de 2019, mais de um ano depois. O histórico não garante o que vai acontecer com o GTA 6, mas explica por que a espera não é surpresa.',
+      },
+      { tipo: 'h2', titulo: 'Requisitos oficiais para jogar RDR2 e GTA V no PC' },
+      {
+        tipo: 'paragrafo',
+        texto: 'Se você pretende aproveitar a promoção, estes são os requisitos publicados nas páginas da Steam, consultados em 30/11/2026. O GTA V Enhanced está no ranking de mais jogados da Steam e tem requisitos mais modernos do que o RDR2, por isso entra na comparação. Requisitos mínimos indicam o que é necessário para o jogo abrir, e os recomendados indicam o que a desenvolvedora considera uma experiência confortável. Nenhum dos dois é garantia de taxa de quadros por segundo (fps) específica.',
+      },
+      {
+        tipo: 'tabela',
+        colunas: ['Item', 'RDR2 mínimo', 'RDR2 recomendado', 'GTA V Enhanced recomendado'],
+        linhas: [
+          ['Sistema', 'Windows 10 64 bits', 'Windows 10 64 bits', 'Windows 11'],
+          ['Processador', 'Core i5-2500K ou FX-6300', 'Core i7-4770K ou Ryzen 5 1500X', 'Core i5-9600K ou Ryzen 5 3600'],
+          ['Memória RAM', '8 GB', '12 GB', '16 GB'],
+          ['Placa de vídeo', 'GTX 770 2 GB ou R9 280 3 GB', 'GTX 1060 6 GB ou RX 480 4 GB', 'RTX 3060 8 GB ou RX 6600 XT 8 GB'],
+          ['Espaço em disco', '150 GB', '150 GB', '105 GB, com SSD compatível com DirectStorage'],
+        ],
+      },
+      {
+        tipo: 'destaque',
+        destaqueTipo: 'dica',
+        titulo: 'Atenção ao SSD',
+        texto: 'A página do GTA V Enhanced exige SSD, e o mínimo dele já lista 105 GB livres. A página do RDR2 não exige SSD, mas pede 150 GB. Como opinião do BestHard, instalar um jogo desse tamanho em SSD reduz o tempo de carregamento em relação ao HD. Esta é uma regra geral de armazenamento, não uma medição feita com o RDR2.',
+      },
+      { tipo: 'h2', titulo: 'Que PC faz sentido para esse tipo de jogo' },
+      {
+        tipo: 'paragrafo',
+        texto: 'Com base apenas nos requisitos oficiais, um PC com processador de seis núcleos, 16 GB de RAM, placa de vídeo com pelo menos 6 GB de VRAM e um SSD de 1 TB atende com folga ao recomendado do RDR2, que é de 2019. O catálogo do BestHard tem opções nessa faixa, como o Ryzen 5 5600 e a Radeon RX 6600, ambos de gerações mais novas que as peças citadas pela Steam. Não fizemos testes de desempenho para este texto, então não prometemos fps nem configurações gráficas.',
+      },
+      {
+        tipo: 'paragrafo',
+        texto: 'Para o GTA 6 no PC não existe lista oficial. Usar os requisitos do RDR2 ou do GTA V como referência para o futuro jogo seria chute. O que se pode dizer é que os dois jogos anteriores ficaram mais exigentes em disco e memória com o tempo, e que o seu PC de hoje deve ser avaliado pelo que você joga hoje.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          'Se o seu PC já passa no recomendado do RDR2, aproveite a promoção sem trocar nada.',
+          'Se ele está entre o mínimo e o recomendado, o problema costuma ser a placa de vídeo ou a falta de SSD. Verifique essas duas peças antes de qualquer outra.',
+          'Se você pensa em comprar hardware só por causa do GTA 6, espere a Rockstar divulgar requisitos.',
+          'Leia no blog o guia sobre quanta VRAM e quanta RAM cada jogo pede em 2026 para decidir upgrades.',
+        ],
+      },
+      {
+        tipo: 'cta',
+        ctaTexto: 'Descubra se o seu PC tem gargalo →',
+        ctaHref: '/gargalo',
+      },
+      { tipo: 'h2', titulo: 'Conclusão' },
+      {
+        tipo: 'paragrafo',
+        texto: 'O recorde de Red Dead Redemption 2 é um dado real: 105.033 jogadores simultâneos na Steam em 29 de novembro de 2026, segundo o SteamDB. A explicação mais provável mistura a Black Friday com a espera dos jogadores de PC pelo GTA 6, mas nenhuma fonte conseguiu provar a divisão entre as duas causas. O GTA 6 segue sem versão anunciada para o PC, e qualquer data é suposição até a Rockstar falar. Até lá, o caminho mais seguro é jogar o que está disponível, conferir os requisitos oficiais e deixar a compra de hardware para quando houver informação confirmada.',
+      },
+      { tipo: 'h2', titulo: 'Fontes consultadas' },
+      {
+        tipo: 'lista',
+        itens: [
+          'As PC players continue to wait for GTA 6, Red Dead Redemption 2 hits its all-time highest Steam concurrent player count — VGC (https://www.videogameschronicle.com/news/as-pc-players-continue-to-wait-for-gta-6-red-dead-redemption-hits-its-all-time-highest-steam-concurrent-player-count/)',
+          'PC players missing out on GTA 6 flock to Red Dead Redemption 2 on Steam — Eurogamer (https://www.eurogamer.net/red-dead-redemption-2-steam-peak-concurrent-record-grand-theft-auto-6)',
+          'Red Dead Redemption 2 Breaks Record 7 Years After Release — Game Rant (https://gamerant.com/red-dead-redemption-2-breaks-player-record/)',
+          'Red Dead Redemption 2, página e requisitos — Steam (https://store.steampowered.com/app/1174180/)',
+          'Grand Theft Auto V Enhanced, página e requisitos — Steam (https://store.steampowered.com/app/3240220/)',
+          'Jogos mais jogados — Steam (https://store.steampowered.com/charts/mostplayed)',
+        ],
+      },
+    ],
+  },
 ]
 
 export function getArtigos() {
