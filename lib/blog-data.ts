@@ -1,9 +1,18 @@
+/** Subcategorias da seção Games. Só entram no site as que tiverem artigos. */
+export type SubcategoriaGames =
+  | 'noticias' | 'pc-gaming' | 'playstation' | 'xbox' | 'nintendo'
+  | 'analises' | 'lancamentos' | 'tecnologia-gamer'
+
 export interface Artigo {
   slug: string
   titulo: string
   subtitulo: string
   descricao: string
   categoria: 'guias' | 'comparativos' | 'builds' | 'noticias'
+  /** Seção editorial opcional. Artigos sem este campo continuam exatamente como antes. */
+  secao?: 'games'
+  /** Só vale quando secao === 'games'. */
+  subcategoria?: SubcategoriaGames
   tags: string[]
   autor: string
   dataPublicacao: string
@@ -3958,6 +3967,8 @@ export const ARTIGOS: Artigo[] = [
     subtitulo: 'O que os números mostram, o que ainda é suposição e que PC você precisa para jogar RDR2 e GTA V hoje',
     descricao: 'RDR2 chegou a 105 mil jogadores simultâneos na Steam com GTA 6 só nos consoles. Veja os números, o que é fato ou suposição e os requisitos oficiais.',
     categoria: 'noticias',
+    secao: 'games',
+    subcategoria: 'noticias',
     tags: ['red dead redemption 2', 'gta 6', 'steam', 'rockstar', 'requisitos', 'pc gamer', 'recorde', 'black friday'],
     autor: 'Ronaldo Bueno',
     dataPublicacao: '2026-11-30',
@@ -4142,4 +4153,23 @@ export function getArtigosRelacionados(slug: string, limit = 3) {
   return ARTIGOS
     .filter(x => x.slug !== slug && (x.categoria === a.categoria || x.tags.some(t => a.tags.includes(t))))
     .slice(0, limit)
+}
+
+// ── Seção Games ─────────────────────────────────────────────────────────────
+export const SUBCATEGORIAS_GAMES: Record<SubcategoriaGames, string> = {
+  'noticias': 'Notícias',
+  'pc-gaming': 'PC Gaming',
+  'playstation': 'PlayStation',
+  'xbox': 'Xbox',
+  'nintendo': 'Nintendo',
+  'analises': 'Reviews e análises',
+  'lancamentos': 'Lançamentos',
+  'tecnologia-gamer': 'Tecnologia gamer',
+}
+
+/** Mínimo de artigos para a página /blog/games entrar no Google (sitemap e indexação). */
+export const MIN_ARTIGOS_GAMES_INDEXAR = 3
+
+export function getArtigosGames() {
+  return getArtigos().filter(a => a.secao === 'games')
 }
