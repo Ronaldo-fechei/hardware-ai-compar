@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 import { getArtigoBySlug, getArtigos, getArtigosRelacionados } from '@/lib/blog-data'
 import { getProdutoBySlug } from '@/lib/hardware-data'
 import { CTAAmazon } from '@/components/CTAAmazon'
@@ -9,6 +10,7 @@ import { buscaAmazon } from '@/lib/afiliados'
 import { linkMercadoLivre } from '@/lib/mercadolivre-links'
 import { linkShopee } from '@/lib/shopee-links'
 import { corTexto } from '@/lib/tema'
+import { TextoComLinks } from '@/components/TextoComLinks'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -52,7 +54,7 @@ function formatData(iso: string) {
 function ArticleSchema({ artigo }: { artigo: ReturnType<typeof getArtigoBySlug> }) {
   if (!artigo) return null
   const schema = {
-    '@context': 'https://schema.org', '@type': 'Article',
+    '@context': 'https://schema.org', '@type': artigo.categoria === 'noticias' ? 'NewsArticle' : 'Article',
     headline: artigo.titulo, description: artigo.descricao,
     datePublished: artigo.dataPublicacao, dateModified: artigo.dataAtualizacao || artigo.dataPublicacao,
     // author como Person (não Organization): o Google liga o artigo a uma
@@ -86,7 +88,7 @@ function RenderSecao({ secao }: { secao: any }) {
       return (
         <p className="text-[15px] leading-relaxed font-medium"
           style={{ color: 'var(--label)', borderLeft: '3px solid var(--accent)', paddingLeft: '16px' }}>
-          {secao.texto}
+          <TextoComLinks texto={secao.texto} />
         </p>
       )
 
@@ -107,7 +109,7 @@ function RenderSecao({ secao }: { secao: any }) {
       )
 
     case 'paragrafo':
-      return <p className="text-[14px] leading-relaxed" style={{ color: 'var(--label)' }}>{secao.texto}</p>
+      return <p className="text-[14px] leading-relaxed" style={{ color: 'var(--label)' }}><TextoComLinks texto={secao.texto} /></p>
 
     case 'lista':
       return (
@@ -115,7 +117,7 @@ function RenderSecao({ secao }: { secao: any }) {
           {(secao.itens || []).map((item: string, i: number) => (
             <li key={i} className="flex items-start gap-3 text-[14px]" style={{ color: 'var(--label)' }}>
               <span className="mt-[3px] flex-shrink-0 font-bold" style={{ color: 'var(--accent)' }}>→</span>
-              <span>{item}</span>
+              <span><TextoComLinks texto={item} /></span>
             </li>
           ))}
         </ul>
@@ -162,7 +164,7 @@ function RenderSecao({ secao }: { secao: any }) {
       const cfg = cfgs[secao.destaqueTipo || 'dica']
       return (
         <div className="rounded-xl px-5 py-4" style={{ background: cfg.bg, border: `1px solid ${cfg.border}` }}>
-          <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}>{secao.texto}</p>
+          <p className="text-[13px] leading-relaxed" style={{ color: 'var(--text)' }}><TextoComLinks texto={secao.texto} /></p>
         </div>
       )
     }
@@ -233,6 +235,30 @@ function RenderSecao({ secao }: { secao: any }) {
       )
     }
 
+    case 'imagem': {
+      // Só imagens do próprio site (arquivos em /public). Sem imagem de terceiros por engano.
+      if (!secao.src || !String(secao.src).startsWith('/') || String(secao.src).startsWith('//')) return null
+      return (
+        <figure className="overflow-hidden rounded-xl" style={{ border: '1px solid var(--border)', background: 'var(--surface)' }}>
+          <Image
+            src={secao.src}
+            alt={secao.alt || ''}
+            width={secao.largura || 1200}
+            height={secao.altura || 630}
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="h-auto w-full"
+          />
+          {(secao.legenda || secao.credito) && (
+            <figcaption className="px-4 py-3 text-[12px] leading-relaxed" style={{ color: 'var(--muted)' }}>
+              {secao.legenda}
+              {secao.legenda && secao.credito ? ' ' : ''}
+              {secao.credito && <span>Crédito: {secao.credito}.</span>}
+            </figcaption>
+          )}
+        </figure>
+      )
+    }
+
     case 'cta':
       return (
         <div className="py-2">
@@ -272,6 +298,12 @@ export default async function ArtigoPage({ params }: Props) {
             <span style={{ opacity: 0.3 }}>/</span>
             <Link href="/blog" className="hover:text-[var(--label)] transition-colors">Blog</Link>
             <span style={{ opacity: 0.3 }}>/</span>
+            {artigo.secao === 'games' && (
+              <>
+                <Link href="/blog/games" className="hover:text-[var(--label)] transition-colors">Games</Link>
+                <span style={{ opacity: 0.3 }}>/</span>
+              </>
+            )}
             <span style={{ color: corTexto(cor) }}>{CAT_LABEL[artigo.categoria]}</span>
           </nav>
         </div>
