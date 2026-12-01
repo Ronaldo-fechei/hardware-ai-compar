@@ -79,6 +79,7 @@ export function Sidebar({ categorias }: Props) {
           { icon: '🏆', label: 'Melhor CPU 2026',    href: '/blog/melhor-processador-para-jogos-2026' },
           { icon: '🛠️', label: 'Build R$ 3.000',     href: '/blog/monte-pc-gamer-r3000-2026' },
           { icon: '🖥️', label: 'Melhor Monitor',     href: '/blog/melhor-monitor-gamer-2026' },
+          { icon: '🕹️', label: 'Games',              href: '/blog/games' },
           { icon: '📖', label: 'Ver todos →',        href: '/blog' },
         ].map(({ icon, label, href }) => {
           const isActive = pathname === href

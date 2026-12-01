@@ -5,7 +5,7 @@ import { Gta6LaunchFeature } from "@/components/Gta6LaunchFeature";
 import { ProdutoThumb } from "@/components/ProdutoThumb";
 import { PRODUTOS_ENRIQUECIDOS } from "@/lib/hardware-data";
 import { ehAfiliado } from "@/lib/afiliados";
-import { getArtigos } from "@/lib/blog-data";
+import { getArtigos, getArtigosGames, SUBCATEGORIAS_GAMES } from "@/lib/blog-data";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -78,6 +78,7 @@ export default async function Home({
   const query = await searchParams;
   const assinaturaOk = query?.assinatura === "sucesso";
   const guias = getArtigos().slice(0, 6);
+  const games = getArtigosGames().slice(0, 3);
   return (
     <div className="relative overflow-hidden">
       {/* fundo grade tech */}
@@ -155,6 +156,38 @@ export default async function Home({
             ))}
           </div>
         </section>
+
+        {/* GAMES — aparece só quando há artigos na seção */}
+        {games.length > 0 && (
+          <section id="games" className="mx-auto max-w-6xl px-6 pb-4 pt-2">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="text-3xl font-bold">
+                Games <span className="gradient-text">e hardware</span>
+              </h2>
+              <Link href="/blog/games" className="text-sm text-brand-primary hover:underline">
+                Ver seção Games →
+              </Link>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {games.map((a) => (
+                <Link
+                  key={a.slug}
+                  href={`/blog/${a.slug}`}
+                  className={`glass-card group flex flex-col p-6 transition hover:shadow-glow ${games.length === 1 ? "sm:col-span-2 lg:col-span-3" : ""}`}
+                >
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-brand-primary">
+                    {a.subcategoria ? SUBCATEGORIAS_GAMES[a.subcategoria] : "Games"}
+                  </span>
+                  <h3 className="mt-2 text-lg font-bold leading-snug text-white">{a.titulo}</h3>
+                  <p className="mt-2 flex-1 text-sm text-gray-400">{a.descricao}</p>
+                  <p className="mt-4 text-xs text-gray-500">
+                    {a.autor} · {formatarData(a.dataAtualizacao || a.dataPublicacao)} · {a.tempoLeitura} min de leitura
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* COMPARADOR */}
         <section id="comparar" className="mx-auto max-w-6xl scroll-mt-24 px-6 pb-16 pt-10 text-center sm:pt-16">

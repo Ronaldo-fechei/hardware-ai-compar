@@ -27,7 +27,7 @@ export interface Artigo {
 }
 
 export interface SecaoArtigo {
-  tipo: 'intro' | 'h2' | 'h3' | 'paragrafo' | 'lista' | 'tabela' | 'destaque' | 'afiliado' | 'adsense' | 'cta'
+  tipo: 'intro' | 'h2' | 'h3' | 'paragrafo' | 'lista' | 'tabela' | 'destaque' | 'afiliado' | 'adsense' | 'cta' | 'imagem'
   titulo?: string
   texto?: string
   itens?: string[]
@@ -38,6 +38,13 @@ export interface SecaoArtigo {
   anuncioId?: string
   ctaTexto?: string
   ctaHref?: string
+  /** tipo 'imagem': arquivo em /public (começa com "/"), texto alternativo obrigatório, legenda e crédito opcionais. */
+  src?: string
+  alt?: string
+  legenda?: string
+  credito?: string
+  largura?: number
+  altura?: number
 }
 
 export const ARTIGOS: Artigo[] = [
@@ -3973,6 +3980,7 @@ export const ARTIGOS: Artigo[] = [
     autor: 'Ronaldo Bueno',
     dataPublicacao: '2026-11-30',
     tempoLeitura: 8,
+    dataAtualizacao: '2026-12-01',
     destaque: false,
     capa: '/og-rdr2-recorde.png',
     faq: [
@@ -4003,6 +4011,13 @@ export const ARTIGOS: Artigo[] = [
         texto: 'Quem joga no PC está há duas semanas olhando de fora para o maior lançamento do ano. O GTA 6 chegou em 19 de novembro de 2026 apenas para PS5 e Xbox Series X|S, e a Rockstar ainda não anunciou versão para computador. Enquanto isso, o jogo anterior da empresa, Red Dead Redemption 2, passou pela primeira vez dos 100 mil jogadores simultâneos na Steam. Neste texto você vê os números e quem os mediu, o que é fato e o que é suposição, e quais são os requisitos oficiais de RDR2 e do GTA V Enhanced para saber se o seu PC dá conta.',
       },
       { tipo: 'adsense', anuncioId: 'rdr2-recorde-topo' },
+      {
+        tipo: 'imagem',
+        src: '/og-rdr2-recorde.png',
+        alt: 'Gráfico de barras com o pico de jogadores de Red Dead Redemption 2 na Steam: cerca de 45 a 50 mil no normal, 97.928 em 28/11 e 105.033 em 29/11',
+        legenda: 'Pico de jogadores simultâneos de RDR2 na Steam. As barras são ilustrativas, em escala aproximada.',
+        credito: 'SteamDB, via VGC e Eurogamer; gráfico do BestHard',
+      },
       { tipo: 'h2', titulo: 'O recorde em números' },
       {
         tipo: 'paragrafo',
@@ -4096,7 +4111,7 @@ export const ARTIGOS: Artigo[] = [
       },
       {
         tipo: 'paragrafo',
-        texto: 'Para o GTA 6 no PC não existe lista oficial. Usar os requisitos do RDR2 ou do GTA V como referência para o futuro jogo seria chute. O que se pode dizer é que os dois jogos anteriores ficaram mais exigentes em disco e memória com o tempo, e que o seu PC de hoje deve ser avaliado pelo que você joga hoje.',
+        texto: 'Para o GTA 6 no PC não existe lista oficial. Usar os requisitos do RDR2 ou do GTA V como referência para o futuro jogo seria chute. Para entender o que já se sabe e o que ainda é suposição, leia [GTA 6 no PC: quando sai e o que se sabe](/blog/gta-6-no-pc-quando-sai-o-que-se-sabe-2026) e o guia de [PC para rodar o GTA 6](/blog/pc-para-rodar-gta-6-requisitos-2026). O que se pode dizer é que os dois jogos anteriores ficaram mais exigentes em disco e memória com o tempo, e que o seu PC de hoje deve ser avaliado pelo que você joga hoje.',
       },
       {
         tipo: 'lista',
@@ -4104,7 +4119,7 @@ export const ARTIGOS: Artigo[] = [
           'Se o seu PC já passa no recomendado do RDR2, aproveite a promoção sem trocar nada.',
           'Se ele está entre o mínimo e o recomendado, o problema costuma ser a placa de vídeo ou a falta de SSD. Verifique essas duas peças antes de qualquer outra.',
           'Se você pensa em comprar hardware só por causa do GTA 6, espere a Rockstar divulgar requisitos.',
-          'Leia no blog o guia sobre quanta VRAM e quanta RAM cada jogo pede em 2026 para decidir upgrades.',
+          'Para decidir upgrades, veja quanto de [VRAM](/blog/quanto-de-vram-para-jogos-2026) e de [RAM](/blog/quanto-de-ram-para-jogos-2026) os jogos pedem em 2026 e qual é o [melhor SSD para jogos](/blog/melhor-ssd-para-jogos-2026).',
         ],
       },
       {
