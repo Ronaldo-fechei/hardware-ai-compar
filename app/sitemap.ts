@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CATEGORIAS } from "@/lib/hardware-data";
-import { ARTIGOS } from "@/lib/blog-data";
+import { ARTIGOS, getArtigosGames, MIN_ARTIGOS_GAMES_INDEXAR } from "@/lib/blog-data";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -51,5 +51,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: a.destaque ? 0.8 : 0.65,
   }));
 
-  return [...estaticas, ...categorias, ...artigos];
+  // /blog/games só entra no sitemap quando a seção tem artigos suficientes
+  // (a própria página fica noindex até lá; ver app/blog/games/page.tsx).
+  const games = getArtigosGames();
+  const paginaGames: MetadataRoute.Sitemap =
+    games.length >= MIN_ARTIGOS_GAMES_INDEXAR
+      ? [{
+          url: `${SITE_URL}/blog/games`,
+          lastModified: new Date(games[0].dataAtualizacao || games[0].dataPublicacao).toISOString(),
+          changeFrequency: "weekly" as const,
+          priority: 0.7,
+        }]
+      : [];
+
+  return [...estaticas, ...categorias, ...paginaGames, ...artigos];
 }
