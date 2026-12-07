@@ -4146,6 +4146,268 @@ export const ARTIGOS: Artigo[] = [
       },
     ],
   },
+  // ════════════════════════════════════════════════════════
+  // ARTIGO — DLSS, FSR e XeSS: o que são e qual usar (2026)
+  // Suporte por placa e modos de qualidade conferidos em
+  // 07/12/2026 nas páginas oficiais da NVIDIA (DLSS e NVIDIA
+  // App), da AMD (GPUOpen, SDK do FSR) e da Intel (XeSS 3
+  // para desenvolvedores). Resoluções internas e porcentagem
+  // de pixels calculadas aqui, dividindo cada dimensão pelo
+  // fator de escala publicado pelos fabricantes.
+  // ════════════════════════════════════════════════════════
+  {
+    slug: 'dlss-fsr-xess-o-que-sao-qual-usar-2026',
+    titulo: 'DLSS, FSR e XeSS: O Que São e Qual Usar em 2026',
+    subtitulo: 'Três siglas para a mesma ideia — e a diferença real está no que a sua placa de vídeo aceita',
+    descricao: 'Entenda DLSS, FSR e XeSS em 2026: o que é upscaling, o que é geração de quadros, qual roda na sua placa e quantos pixels cada modo de qualidade desenha.',
+    categoria: 'guias',
+    tags: ['dlss', 'fsr', 'xess', 'upscaling', 'geração de quadros', 'nvidia', 'amd', 'intel'],
+    autor: 'Ronaldo Bueno',
+    dataPublicacao: '2026-12-07',
+    tempoLeitura: 15,
+    destaque: false,
+    conteudo: [
+      {
+        tipo: 'intro',
+        texto: 'DLSS, FSR e XeSS são três nomes para a mesma ideia: fazer a placa de vídeo desenhar o jogo em uma resolução menor do que a do seu monitor e usar um modelo de inteligência artificial para reconstruir a imagem no tamanho certo. Em troca, você ganha quadros por segundo. Em 2026, essas siglas deixaram de ser enfeite de menu e passaram a decidir se um jogo pesado roda bem na sua máquina ou não. O problema é que cada fabricante empacotou várias tecnologias diferentes dentro da mesma sigla, e boa parte delas não funciona em placas mais antigas. Este guia separa o que é upscaling (aumento de resolução) do que é geração de quadros, mostra o que a sua placa aceita segundo as páginas oficiais da NVIDIA, da AMD e da Intel consultadas em 07/12/2026, e faz a conta de quantos pixels cada modo de qualidade realmente desenha.',
+      },
+      {
+        tipo: 'adsense',
+        anuncioId: 'upscaling-topo',
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Upscaling em uma frase: desenhar menos pixels e reconstruir o resto',
+        texto: 'Um jogo em 4K precisa calcular 3.840 por 2.160 pixels em cada quadro. Isso é trabalho pesado para a placa de vídeo. O upscaling muda a ordem das coisas: o jogo é desenhado em uma resolução interna menor — digamos, 1.920 por 1.080 — e um algoritmo reconstrói a imagem até 3.840 por 2.160 antes de mandá-la para a tela. Como a placa desenhou um quarto dos pixels, ela entrega muito mais quadros por segundo. A qualidade dessa reconstrução é o que separa um upscaling bom de um borrão. Antes de seguir, vale fixar seis termos que aparecem em todo menu de gráficos.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🖼️ Resolução interna (ou de renderização): o tamanho em que o jogo é realmente desenhado. É ela que define o esforço da placa de vídeo.',
+          '🖥️ Resolução de saída: o tamanho da imagem que chega ao monitor. Em upscaling, é sempre maior que a interna.',
+          '⏱️ Reconstrução temporal: a técnica reaproveita informação dos quadros anteriores para preencher o que falta no quadro atual. É por isso que uma imagem parada fica nítida e uma cena com movimento rápido pode mostrar rastros.',
+          '➡️ Vetores de movimento: dados que o jogo entrega ao algoritmo dizendo para onde cada parte da cena se deslocou de um quadro para o outro. Sem eles, a reconstrução temporal não funciona — e é por isso que o upscaling precisa de suporte dentro do jogo.',
+          '✨ Anti-aliasing por IA: o mesmo modelo rodando na resolução nativa, sem reduzir nada, só para suavizar serrilhado. A NVIDIA chama isso de DLAA, a AMD de NativeAA e a Intel de Native anti-aliasing. Não dá FPS; melhora a imagem.',
+          '🧠 Modelo de IA: o programa treinado que faz a reconstrução. A NVIDIA descreve um modelo transformer de segunda geração para o DLSS, e a AMD documenta modelos em formato FP8 e INT8 escolhidos automaticamente conforme a placa instalada.',
+        ],
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Upscaling, geração de quadros e latência são três coisas diferentes',
+        texto: 'Aqui mora a confusão mais comum. Upscaling aumenta a resolução de quadros que a placa desenhou de verdade. Geração de quadros é outra coisa: o algoritmo cria quadros intermediários entre dois quadros desenhados. O contador de FPS sobe muito, a imagem fica mais fluida, mas esses quadros inventados não contêm comando novo seu — o jogo só lê o seu mouse e o seu teclado na velocidade em que desenha os quadros reais. É por isso que os três fabricantes amarram a geração de quadros a uma tecnologia de redução de latência: a NVIDIA descreve o Frame Generation como uma tecnologia que gera quadros mantendo a latência baixa com o NVIDIA Reflex, e a Intel afirma que o XeLL (Xe Low Latency) é obrigatório para usar o XeSS Frame Generation, inclusive para o ritmo de entrega dos quadros.',
+      },
+      {
+        tipo: 'destaque',
+        destaqueTipo: 'aviso',
+        texto: '⚠️ Regra prática: se o jogo está rodando abaixo de uns 40 FPS reais, ligar geração de quadros não resolve. Você vê uma imagem mais fluida, mas o controle continua pesado, porque a resposta ao comando segue presa à taxa de quadros desenhados. Primeiro use upscaling para subir a base de FPS; só depois acrescente geração de quadros.',
+      },
+      {
+        tipo: 'h2',
+        titulo: 'O que cabe dentro de cada sigla em 2026',
+        texto: 'Nenhuma das três siglas é uma tecnologia só. Cada uma é um pacote, e o nome no menu do jogo raramente diz qual pedaço está ativo. Veja o que as páginas oficiais listavam em 07/12/2026.',
+      },
+      {
+        tipo: 'h3',
+        titulo: 'DLSS (NVIDIA)',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🔹 Super Resolution: o upscaling propriamente dito, hoje com modelo transformer de segunda geração.',
+          '🔹 DLAA: o mesmo modelo na resolução nativa, só como anti-aliasing.',
+          '🔹 Ray Reconstruction: substitui os filtros de redução de ruído feitos à mão em cenas com ray tracing (traçado de raios) por um modelo de IA que preenche os pixels que faltam.',
+          '🔹 Frame Generation: cria um quadro intermediário entre dois quadros desenhados.',
+          '🔹 Multi Frame Generation: cria vários quadros por quadro desenhado. A página da NVIDIA fala em até cinco quadros gerados por quadro renderizado, no modo que ela chama de 6X, e a versão descrita como DLSS 4.5 permite ajustar esse multiplicador por jogo e por cena.',
+          '🔹 Renderização neural guiada por 3D: a página apresenta esse recurso como parte do DLSS 5, atuando sobre iluminação e materiais, restrito às placas mais novas.',
+        ],
+      },
+      {
+        tipo: 'h3',
+        titulo: 'FSR (AMD)',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🔸 FSR Upscaling com aprendizado de máquina, na versão 4.1.2 do SDK: o upscaling por IA da AMD. A documentação lista modelo FP8 nas Radeon RX 9070 XT e RX 9060 XT, modelo INT8 completo nas RX 7000 e RX 6000 e um modelo INT8 mais leve em processadores com gráficos integrados.',
+          '🔸 FSR Frame Generation 4.0.2: a geração de quadros da AMD, com uma variante por swapchain (a fila de imagens prontas que o sistema entrega ao monitor) que pode ser ativada sem tanta integração do jogo.',
+          '🔸 FSR Ray Regeneration 1.2.1: o equivalente ao Ray Reconstruction, para limpar o ruído de cenas com ray tracing.',
+          '🔸 FSR Radiance Caching 0.9.0: ainda marcado como prévia técnica na documentação, voltado a reaproveitar cálculos de iluminação.',
+          '🔸 Quando a placa não atende aos requisitos do modelo de IA, o SDK da AMD volta automaticamente para o FSR 3.1.6, que não usa IA e roda em hardware muito mais antigo.',
+        ],
+      },
+      {
+        tipo: 'h3',
+        titulo: 'XeSS (Intel)',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🔺 XeSS-SR: o upscaling por IA da Intel. É a parte que roda também em placas de outros fabricantes.',
+          '🔺 XeSS-FG: a geração de quadros. No XeSS 3, inclui geração de múltiplos quadros, com até três quadros gerados por IA, recurso que a Intel limita ao hardware dela.',
+          '🔺 XeLL (Xe Low Latency): calcula um atraso ideal na CPU antes de começar o próximo quadro para reduzir o tempo entre o seu comando e a imagem na tela. A Intel diz que ele é obrigatório para o XeSS-FG.',
+          '🔺 A Intel afirma que ativar as três partes juntas é o que entrega a melhor combinação de desempenho, qualidade de imagem e resposta ao comando.',
+        ],
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Qual tecnologia roda na sua placa',
+        texto: 'Esta é a tabela que resolve a maior parte das dúvidas. Os dados vêm das páginas oficiais dos três fabricantes consultadas em 07/12/2026: a tabela de recursos do DLSS no site da NVIDIA, os requisitos de cada técnica no SDK do FSR publicado pela AMD no GPUOpen e a matriz de suporte do XeSS 3 na área de desenvolvedores da Intel.',
+      },
+      {
+        tipo: 'tabela',
+        colunas: ['Sua placa', 'Upscaling por IA', 'Geração de quadros', 'Múltiplos quadros gerados', 'Limpeza de ray tracing por IA'],
+        linhas: [
+          ['GeForce RTX 50', 'DLSS Super Resolution', 'DLSS Frame Generation', 'Sim (até 5 quadros por quadro)', 'DLSS Ray Reconstruction'],
+          ['GeForce RTX 40', 'DLSS Super Resolution', 'DLSS Frame Generation', 'Não', 'DLSS Ray Reconstruction'],
+          ['GeForce RTX 30', 'DLSS Super Resolution', 'Não (via DLSS)', 'Não', 'DLSS Ray Reconstruction'],
+          ['GeForce RTX 20', 'DLSS Super Resolution', 'Não (via DLSS)', 'Não', 'DLSS Ray Reconstruction'],
+          ['Radeon RX 9000', 'FSR Upscaling com IA', 'FSR Frame Generation 4.0.2', 'Não documentado', 'FSR Ray Regeneration'],
+          ['Radeon RX 7000', 'FSR Upscaling com IA (INT8)', 'Só o FSR 3.1.6 anterior', 'Não', 'Não'],
+          ['Radeon RX 6000', 'FSR Upscaling com IA (INT8)', 'Só o FSR 3.1.6 anterior', 'Não', 'Não'],
+          ['Radeon RX 5000', 'Só FSR 3.1.6 (sem IA)', 'Só o FSR 3.1.6 anterior', 'Não', 'Não'],
+          ['Intel Arc com XMX', 'XeSS-SR', 'XeSS-FG com XeLL', 'Sim (até 3 quadros)', 'Não documentado'],
+          ['Intel Iris Xe (integrada)', 'XeSS-SR apenas', 'Não', 'Não', 'Não'],
+        ],
+      },
+      {
+        tipo: 'destaque',
+        destaqueTipo: 'dica',
+        texto: '💡 Placa antiga não fica de fora. O XeSS-SR da Intel roda em placas de outros fabricantes que suportem Shader Model 6.4 ou superior, e a própria Intel recomenda GeForce da série 3000 ou mais nova e Radeon da série 6000 ou mais nova. Já o FSR 3.1.6, versão sem IA, pede apenas uma placa com suporte a typed UAV load e ao formato R16G16B16A16_UNORM — requisito que placas bem mais velhas atendem. Ou seja: uma GTX 1660 ou uma RX 580 não têm DLSS, mas podem usar FSR nos jogos que oferecem a opção.',
+      },
+      {
+        tipo: 'adsense',
+        anuncioId: 'upscaling-meio',
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Modos de qualidade: o que cada nome faz com a resolução',
+        texto: 'Qualidade, Equilibrado, Desempenho, Ultra desempenho. Esses nomes não são marketing vago: eles correspondem a fatores de escala publicados pelos fabricantes. O fator se aplica a cada dimensão da imagem. Um fator de 2,0x em 4K significa dividir 3.840 por 2 e 2.160 por 2. A tabela abaixo reúne os fatores oficiais da AMD (documentação do FSR Upscaling) e da Intel (página do XeSS 3). A NVIDIA publica menos: no NVIDIA App, a empresa informa que o modo Qualidade do DLSS Super Resolution usa 67% da resolução de entrada e o DLAA usa 100%, com ajuste personalizado permitido entre 33% e 100%.',
+      },
+      {
+        tipo: 'tabela',
+        colunas: ['Modo', 'Fator AMD (FSR)', 'Fator Intel (XeSS)', 'Pixels desenhados (conta nossa)'],
+        linhas: [
+          ['Nativo com anti-aliasing', '1,0x', '1,0x', '100%'],
+          ['Ultra qualidade plus', 'não existe', '1,3x', '59%'],
+          ['Qualidade / Ultra qualidade', '1,5x', '1,5x', '44%'],
+          ['Equilibrado (AMD) / Qualidade (Intel)', '1,7x', '1,7x', '35%'],
+          ['Desempenho (AMD) / Equilibrado (Intel)', '2,0x', '2,0x', '25%'],
+          ['Desempenho (Intel)', 'não existe', '2,3x', '19%'],
+          ['Ultra desempenho', '3,0x', '3,0x', '11%'],
+        ],
+      },
+      {
+        tipo: 'paragrafo',
+        texto: 'Repare na pegadinha dos nomes: o fator 1,7x é chamado de Equilibrado pela AMD e de Qualidade pela Intel. O fator 2,0x é Desempenho na AMD e Equilibrado na Intel. Trocar de tecnologia mantendo o mesmo nome de modo pode mudar a resolução interna sem você perceber. A coluna de pixels é conta nossa: como o fator vale para cada dimensão, a quantidade de pixels cai pelo quadrado do fator. Em 2,0x, são 1 dividido por 2 ao quadrado, ou seja, 25% dos pixels. Abaixo, a mesma conta traduzida em resoluções reais.',
+      },
+      {
+        tipo: 'tabela',
+        colunas: ['Fator de escala', 'Saída 4K (3840x2160)', 'Saída 1440p (2560x1440)', 'Saída 1080p (1920x1080)'],
+        linhas: [
+          ['1,3x', '2954 x 1662', '1969 x 1108', '1477 x 831'],
+          ['1,5x', '2560 x 1440', '1707 x 960', '1280 x 720'],
+          ['1,7x', '2259 x 1271', '1506 x 847', '1129 x 635'],
+          ['2,0x', '1920 x 1080', '1280 x 720', '960 x 540'],
+          ['2,3x', '1670 x 939', '1113 x 626', '835 x 470'],
+          ['3,0x', '1280 x 720', '853 x 480', '640 x 360'],
+        ],
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Por que o upscaling funciona melhor em 4K do que em 1080p',
+        texto: 'A tabela acima explica sozinha uma dúvida frequente. Em 4K, o modo Qualidade (1,5x) parte de 2.560 por 1.440 pixels — ou seja, o algoritmo recebe uma imagem já bem detalhada para reconstruir. Em 1080p, o mesmo modo Qualidade parte de 1.280 por 720. No modo Desempenho (2,0x) em 1080p, a resolução interna cai para 960 por 540, menos de um megapixel. Quanto menos informação entra, mais o modelo precisa adivinhar, e é aí que aparecem os defeitos: cabelo e grades ficam instáveis, texto pequeno embaralha, objetos finos em movimento deixam rastro.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🎯 Em 4K, upscaling é quase sempre vantagem: até o modo Desempenho parte de 1080p, resolução respeitável como ponto de partida.',
+          '🎯 Em 1440p, fique entre Nativo com anti-aliasing e Qualidade. Desempenho só em caso de necessidade.',
+          '🎯 Em 1080p, prefira o anti-aliasing por IA (DLAA, NativeAA, Native anti-aliasing) ou o modo Qualidade. Abaixo disso, a perda de nitidez costuma incomodar mais do que os FPS ganhos compensam.',
+          '🎯 Se o jogo tem texto de interface pequeno ou muita grade e tela de arame, teste uma captura de tela parada antes de fechar a configuração. Defeito de reconstrução aparece mais em imagem parada do que em vídeo.',
+          '🎯 Jogo competitivo em que você quer latência mínima: use upscaling para subir o FPS real e deixe a geração de quadros desligada.',
+        ],
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Qual usar, placa por placa',
+        texto: 'Quando o jogo oferece as três opções no menu, a escolha é simples: use a tecnologia do fabricante da sua placa, porque é a que roda no caminho acelerado por hardware. O que fazer quando a sua opção preferida não está disponível é o que resolve de verdade.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '🟩 GeForce RTX 20 ou 30: DLSS Super Resolution é a primeira escolha. Para fluidez extra, a geração de quadros do DLSS não está disponível nessas placas, então o caminho é o FSR Frame Generation (versão 3.1.6) quando o jogo oferecer.',
+          '🟩 GeForce RTX 40: DLSS Super Resolution mais DLSS Frame Generation. No NVIDIA App existe a opção de aplicar o modelo mais recente de geração de quadros, que segundo a NVIDIA usa menos memória de vídeo.',
+          '🟩 GeForce RTX 50: pacote completo, incluindo múltiplos quadros gerados. O NVIDIA App permite forçar o Multi Frame Generation em jogos que já tenham geração de quadros ativada.',
+          '🟥 Radeon RX 6000 ou 7000: FSR Upscaling com IA (modelo INT8) é a melhor escolha de imagem. Para geração de quadros, você fica na versão 3.1.6, já que a 4.0.2 pede RX 9000 ou superior.',
+          '🟥 Radeon RX 9000: FSR Upscaling com IA, FSR Frame Generation 4.0.2 e FSR Ray Regeneration. Vale lembrar que a AMD lista Windows 11 e DirectX 12 com Agility SDK 1.4.9 ou Vulkan 1.2 como requisitos da geração de quadros nova.',
+          '🟦 Intel Arc: XeSS-SR com XeSS-FG e XeLL. É o único conjunto em que a redução de latência vem obrigatoriamente junto da geração de quadros.',
+          '⬜ Placa antiga sem suporte a IA (GTX, RX 500, integradas): FSR 3.1.6 é o plano realista, e o XeSS-SR vale o teste se o jogo oferecer e a placa atender ao Shader Model 6.4.',
+        ],
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Cinco erros comuns com upscaling',
+        texto: 'Esses tropeços aparecem muito em fórum de suporte e quase sempre têm solução de dois cliques.',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          '❌ Ligar geração de quadros com FPS real baixo. O número sobe, a sensação de controle não. Suba a base primeiro.',
+          '❌ Comparar FPS de geração de quadros com FPS nativo. São medidas diferentes: um conta quadros desenhados, o outro soma quadros inventados. Para comparar desempenho honestamente, desligue a geração de quadros nos dois lados.',
+          '❌ Deixar o modo em Ultra desempenho em 1080p porque dá mais FPS. A resolução interna cai para 640 por 360 pixels. É menos de um décimo dos pixels da tela.',
+          '❌ Supor que o nome do modo significa a mesma coisa em todas as tecnologias. Como mostra a tabela, Equilibrado na AMD e Equilibrado na Intel usam fatores diferentes.',
+          '❌ Esquecer que a versão da tecnologia pode ser atualizada por fora. A NVIDIA oferece no NVIDIA App a troca do modelo transformer do DLSS para todas as placas GeForce RTX, e exige driver Game Ready ou Studio 572.83 ou mais recente para o ajuste personalizado de escala.',
+        ],
+      },
+      {
+        tipo: 'cta',
+        ctaTexto: 'Descobrir se a sua placa é o gargalo do seu PC →',
+        ctaHref: '/gargalo',
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Conclusão',
+        texto: 'Em 2026, a pergunta "DLSS, FSR ou XeSS?" tem uma resposta curta: use a do fabricante da sua placa, porque é a única que aproveita o hardware dedicado dela. A pergunta que realmente importa é outra — qual modo e com ou sem geração de quadros. Upscaling é ganho quase sempre honesto: você desenha menos pixels e recupera a imagem com IA, e quanto maior a resolução de saída, menos isso se nota. Geração de quadros é diferente: deixa a imagem mais fluida sem deixar o jogo mais responsivo, e por isso os três fabricantes a entregam amarrada a um redutor de latência. E se a sua placa é antiga, nem tudo está perdido: o FSR sem IA e o XeSS-SR de outros fabricantes existem justamente para esse caso.',
+      },
+      {
+        tipo: 'h2',
+        titulo: 'Fontes consultadas',
+      },
+      {
+        tipo: 'lista',
+        itens: [
+          'NVIDIA DLSS — Tecnologias GeForce — NVIDIA (https://www.nvidia.com/en-us/geforce/technologies/dlss/)',
+          'NVIDIA DLSS para desenvolvedores — NVIDIA Developer (https://developer.nvidia.com/rtx/dlss)',
+          'NVIDIA App Update Adds Project G-Assist, DLSS Super Resolution Custom Scaling — NVIDIA (https://www.nvidia.com/en-us/geforce/news/nvidia-app-update-g-assist-new-dlss-override-and-more/)',
+          'AMD FSR SDK — requisitos de cada técnica — AMD GPUOpen (https://gpuopen.com/amd-fsr-sdk/)',
+          'AMD FSR Upscaling 4.1.2 — modos de qualidade e requisitos — AMD GPUOpen (https://gpuopen.com/manuals/fsr_sdk/techniques/super-resolution-ml/)',
+          'Intel Xe Super Sampling 3 para desenvolvedores — Intel (https://www.intel.com/content/www/us/en/developer/topic-technology/gamedev/xess.html)',
+        ],
+      },
+    ],
+    faq: [
+      {
+        pergunta: 'Qual é melhor: DLSS, FSR ou XeSS?',
+        resposta: 'Use a tecnologia do fabricante da sua placa de vídeo, porque é a que roda no hardware dedicado dela. Em uma GeForce RTX, DLSS. Em uma Radeon RX 6000 ou mais nova, FSR com aprendizado de máquina. Em uma Intel Arc, XeSS. A comparação só vira dilema quando a sua placa não suporta a opção nativa.',
+      },
+      {
+        pergunta: 'Minha GTX 1660 tem DLSS?',
+        resposta: 'Não. A tabela de recursos da NVIDIA lista DLSS a partir da linha GeForce RTX 20. Mas isso não te deixa sem upscaling: o FSR na versão 3.1.6, que não usa IA, pede apenas suporte a typed UAV load e ao formato R16G16B16A16_UNORM, e o XeSS-SR da Intel roda em placas de outros fabricantes com Shader Model 6.4 ou superior.',
+      },
+      {
+        pergunta: 'Geração de quadros aumenta o input lag?',
+        resposta: 'Ela não melhora a resposta ao comando, porque os quadros gerados não carregam entrada nova sua. Por isso os três fabricantes a entregam junto de um redutor de latência: a NVIDIA cita o Reflex ao descrever o Frame Generation, e a Intel diz que o XeLL é obrigatório para o XeSS Frame Generation. Com FPS real baixo, a sensação de peso no mouse continua.',
+      },
+      {
+        pergunta: 'Qual modo de upscaling devo escolher?',
+        resposta: 'Depende da resolução do seu monitor. Em 4K, até o modo Desempenho parte de 1.920 por 1.080 pixels e costuma ficar bom. Em 1440p, fique entre Nativo e Qualidade. Em 1080p, o modo Qualidade já parte de 1.280 por 720, e descer mais que isso geralmente custa nitidez demais para o FPS ganho.',
+      },
+      {
+        pergunta: 'Preciso do FSR 4 ou o FSR 3 ainda serve?',
+        resposta: 'O FSR com aprendizado de máquina reconstrói melhor a imagem, mas exige Radeon RX 6000 ou mais nova. Se a sua placa é anterior a isso, o próprio SDK da AMD volta automaticamente para o FSR 3.1.6, que continua funcional e roda em hardware muito mais antigo. Vale usar sem culpa.',
+      },
+    ],
+  },
 ]
 
 export function getArtigos() {
